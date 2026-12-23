@@ -1,13 +1,13 @@
 import {test, expect} from '@playwright/test';
 import commonurl from '../utils/commonurl.json';
-import data from '../testdata/login.json';
+//import data from '../testdata/login.json';
 import { loginpage } from '../testpom/loginpage.js';
 
 test('Login Test', async ({page}) => {
 
     const url = commonurl.baseurl;
-    const username = data[0].username;
-    const password = data[0].password;
+    const username = process.env.TEST_USERNAME;
+    const password = process.env.TEST_PASSWORD;
 
     const loginPage = new loginpage(page);
     await page.goto(url);
